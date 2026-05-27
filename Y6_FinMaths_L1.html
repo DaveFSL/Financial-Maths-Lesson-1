@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 Maths — Lesson 1: Fractions, Decimals & Percentages</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #1B3A6B;
+    --teal:   #0D7377;
+    --teal2:  #14A0A5;
+    --gold:   #E8B84B;
+    --coral:  #E8654B;
+    --green:  #2E9E60;
+    --purple: #7B4FBF;
+    --bg:     #F0F4F8;
+    --white:  #FFFFFF;
+    --text:   #1a2a3a;
+    --muted:  #5a7080;
+    --s1:     #2980B9;
+    --s1bg:   #D6EEFF;
+    --s2:     #E8654B;
+    --s2bg:   #FDEEE9;
+    --s3:     #2E9E60;
+    --s3bg:   #E3F6EC;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(27,58,107,0.10);
+    --shadow-lg: 0 8px 40px rgba(27,58,107,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 75% 15%, rgba(13,115,119,0.50) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 85%, rgba(232,184,75,0.22) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(26px, 4vw, 44px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hero-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+  .hero-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .hero-shapes {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 300px;
+    opacity: 0.06; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-shapes svg { width: 100%; height: 100%; }
+
+  /* ── NAV ──────────────────────────────────────────────────────── */
+  .nav-bar {
+    background: var(--white);
+    border-bottom: 2px solid #dde6ee;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(27,58,107,0.07);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 16px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+    margin-bottom: -2px;
+    letter-spacing: 0.3px;
+  }
+  .nav-tab:hover { color: var(--teal); }
+  .nav-tab.active { color: var(--navy); border-bottom-color: var(--teal); }
+  .nav-tab .tab-icon { margin-right: 6px; font-size: 15px; }
+
+  /* ── MAIN ─────────────────────────────────────────────────────── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── SECTIONS ─────────────────────────────────────────────────── */
+  .section { display: none; animation: fadeIn .35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+  /* ── CARD ─────────────────────────────────────────────────────── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .card-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+
+  /* ── STYLED LIST ──────────────────────────────────────────────── */
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    padding: 10px 14px 10px 44px;
+    position: relative;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    background: var(--bg);
+  }
+  .styled-list li::before {
+    content: attr(data-icon);
+    position: absolute; left: 14px; top: 11px;
+    font-size: 15px;
+  }
+
+  /* ── LEARNING INTENTIONS ──────────────────────────────────────── */
+  .li-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 680px) { .li-grid { grid-template-columns: 1fr; } }
+
+  .li-card {
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .li-card.intentions {
+    background: linear-gradient(135deg, #EBF4FF 0%, #D6EEFF 100%);
+    border-left: 5px solid var(--s1);
+  }
+  .li-card.criteria {
+    background: linear-gradient(135deg, #E3F6EC 0%, #C8EFD8 100%);
+    border-left: 5px solid var(--green);
+  }
+  .li-card h3 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .li-card.intentions h3 { color: var(--s1); }
+  .li-card.criteria h3 { color: var(--green); }
+  .li-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 12px; font-size: 15px; line-height: 1.55;
+  }
+  .li-item:last-child { margin-bottom: 0; }
+  .li-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+  }
+  .intentions .li-dot { background: var(--s1); color: #fff; }
+  .criteria .li-dot { background: var(--green); color: #fff; }
+
+  /* ── TEACH STEPS ──────────────────────────────────────────────── */
+  .teach-steps { counter-reset: step; display: flex; flex-direction: column; gap: 0; }
+  .teach-step {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px 0;
+    border-bottom: 1px solid #edf2f7;
+    animation: fadeIn .4s ease both;
+  }
+  .teach-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 42px; height: 42px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 18px;
+    flex-shrink: 0;
+  }
+  .step-body { flex: 1; }
+  .step-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 17px;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .step-desc { font-size: 15px; line-height: 1.7; color: var(--text); }
+  .step-time {
+    display: inline-block;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px;
+    margin-top: 8px; letter-spacing: 0.5px;
+  }
+
+  /* ── TEACHER NOTE ─────────────────────────────────────────────── */
+  .teacher-note {
+    background: #FFFDE6;
+    border-left: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #4a3000;
+  }
+  .teacher-note strong {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #7a4e00;
+    margin-bottom: 4px;
+  }
+
+  /* ── DIAGNOSTIC SECTION ───────────────────────────────────────── */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 700px) { .diag-grid { grid-template-columns: 1fr; } }
+
+  .diag-card {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 20px;
+    border: 2px solid #dde6ee;
+  }
+  .diag-card-num {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .diag-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .confidence-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .conf-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 2px solid #dde6ee;
+    background: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .conf-btn:hover { border-color: var(--teal); background: var(--bg); transform: scale(1.1); }
+  .conf-btn.selected { background: var(--navy); color: #fff; border-color: var(--navy); transform: scale(1.1); }
+  .conf-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── NUMBER LINE SECTION ─────────────────────────────────────── */
+  .nl-container {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 32px;
+    border: 2px solid #dde6ee;
+    margin-bottom: 20px;
+  }
+  .nl-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .nl-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  /* ── THREE FORMS CARDS ────────────────────────────────────────── */
+  .forms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 600px) { .forms-grid { grid-template-columns: 1fr; } }
+
+  .form-card {
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .form-card.fraction  { background: #EBF4FF; border-color: var(--s1); }
+  .form-card.decimal   { background: #FFF3E6; border-color: #E8954B; }
+  .form-card.percent   { background: #E3F6EC; border-color: var(--green); }
+  .form-card .form-big {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .form-card.fraction .form-big  { color: var(--s1); }
+  .form-card.decimal  .form-big  { color: #C4621A; }
+  .form-card.percent  .form-big  { color: var(--green); }
+  .form-card .form-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .form-card .form-desc { font-size: 13px; line-height: 1.5; color: var(--text); opacity: 0.85; }
+  .form-equals {
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--navy);
+    margin: 0 -4px;
+  }
+
+  /* ── INQUIRY QUESTION BANNER ─────────────────────────────────── */
+  .inquiry-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a4a8a 100%);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .inquiry-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 90% 50%, rgba(13,115,119,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .inquiry-banner .ib-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .inquiry-banner p {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: #fff;
+    line-height: 1.4;
+    position: relative;
+  }
+  .inquiry-banner p span { color: var(--gold); }
+
+  /* ── RECEIPT VISUAL ──────────────────────────────────────────── */
+  .receipt-wrap {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .receipt {
+    background: var(--white);
+    border-radius: 12px;
+    border: 2px solid #dde6ee;
+    padding: 20px 24px;
+    flex: 1;
+    min-width: 240px;
+    box-shadow: 0 2px 12px rgba(27,58,107,0.07);
+    font-family: 'Nunito', sans-serif;
+  }
+  .receipt-title {
+    font-weight: 900;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    border-bottom: 2px dashed #dde6ee;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 0;
+    color: var(--text);
+  }
+  .receipt-row.highlight {
+    background: #FFF9E6;
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin: 4px -8px;
+    color: var(--navy);
+    font-weight: 900;
+  }
+  .receipt-row .tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+  .tag-gst     { background: #FFF9E6; color: #7a4e00; border: 1px solid var(--gold); }
+  .tag-sale    { background: var(--s2bg); color: #7a1a08; border: 1px solid var(--coral); }
+  .tag-total   { background: var(--s3bg); color: #1a5030; border: 1px solid var(--green); }
+
+  .receipt-question {
+    margin-top: 14px;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+  }
+  .receipt-question strong { color: var(--navy); display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* ── FRACTION WALL SVG ───────────────────────────────────────── */
+  .frac-wall-wrap {
+    background: var(--white);
+    border-radius: 14px;
+    border: 2px solid #dde6ee;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .frac-wall-wrap svg { display: block; width: 100%; height: auto; }
+
+  /* ── DIFF LEVELS ──────────────────────────────────────────────── */
+  .diff-intro { margin-bottom: 20px; }
+  .diff-intro h3 {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px;
+    color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 9px;
+  }
+  .diff-intro p { font-size: 15px; line-height: 1.7; color: var(--text); }
+
+  .diff-level {
+    border-radius: var(--radius); padding: 24px 28px; margin-bottom: 16px;
+    border: 2px solid transparent;
+  }
+  .diff-level.core   { background: var(--white); border-color: #dde6ee; box-shadow: var(--shadow); }
+  .diff-level.ext    { background: #f0fdf6; border-color: var(--green); }
+  .diff-level.deep   { background: #f5f0ff; border-color: var(--purple); }
+  .diff-level.sup    { background: #fff8f5; border-color: var(--coral); }
+  .diff-level.consol { background: #e8f7f7; border-color: var(--teal); }
+
+  .diff-level-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .diff-level-badge {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 12px;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .core   .diff-level-badge { background: var(--navy); color: #fff; }
+  .ext    .diff-level-badge { background: var(--green); color: #fff; }
+  .deep   .diff-level-badge { background: var(--purple); color: #fff; }
+  .sup    .diff-level-badge { background: var(--coral); color: #fff; }
+  .consol .diff-level-badge { background: var(--teal); color: #fff; }
+
+  .diff-level-title {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 16px;
+  }
+  .core   .diff-level-title { color: var(--navy); }
+  .ext    .diff-level-title { color: #1a6040; }
+  .deep   .diff-level-title { color: var(--purple); }
+  .sup    .diff-level-title { color: #7a2010; }
+  .consol .diff-level-title { color: var(--teal); }
+
+  .diff-level-sub {
+    font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 16px;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .diff-q {
+    background: rgba(255,255,255,0.7); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 10px;
+    border-left: 4px solid rgba(0,0,0,0.1);
+  }
+  .core   .diff-q { background: var(--bg); border-left-color: #b0c8d8; }
+  .ext    .diff-q { border-left-color: var(--green); }
+  .deep   .diff-q { border-left-color: var(--purple); }
+  .sup    .diff-q { border-left-color: var(--coral); }
+  .consol .diff-q { border-left-color: var(--teal); }
+
+  .diff-q-num {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
+  }
+  .core   .diff-q-num { color: var(--navy); }
+  .ext    .diff-q-num { color: var(--green); }
+  .deep   .diff-q-num { color: var(--purple); }
+  .sup    .diff-q-num { color: var(--coral); }
+  .consol .diff-q-num { color: var(--teal); }
+
+  .diff-q p { font-size: 14px; line-height: 1.65; color: var(--text); }
+  .diff-q .scaffold {
+    margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+    background: rgba(232,101,75,0.08); font-size: 13px; line-height: 1.65;
+    color: #5a2010; border: 1px solid rgba(232,101,75,0.2);
+  }
+  .diff-q .scaffold strong {
+    display: block; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--coral); margin-bottom: 3px;
+  }
+
+  .diff-gate {
+    background: var(--white); border-radius: 12px; padding: 18px 22px;
+    border: 2px dashed #b0c8d8; margin: 18px 0;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .diff-gate-q {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px;
+    color: var(--navy); flex: 1; min-width: 160px;
+  }
+  .gate-btn {
+    padding: 9px 20px; border-radius: 999px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 13px; cursor: pointer; border: 2px solid;
+    transition: all .2s; white-space: nowrap;
+  }
+  .gate-btn.got  { background: #e3f6ec; border-color: var(--green); color: #1a5030; }
+  .gate-btn.got:hover  { background: #c8f0d8; transform: translateY(-1px); }
+  .gate-btn.help { background: #fdeee9; border-color: var(--coral); color: #7a1a08; }
+  .gate-btn.help:hover { background: #f8d8ce; transform: translateY(-1px); }
+
+  .diff-branch { display: none; margin-top: 4px; }
+  .diff-branch.open { display: block; animation: fadeIn .3s ease; }
+
+  .diff-se-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid; margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .se-a { background: #f5f0ff; color: var(--purple); border-color: var(--purple); }
+  .se-b { background: #EBF4FF; color: var(--s1); border-color: var(--s1); }
+  .se-c { background: #E3F6EC; color: var(--green); border-color: var(--green); }
+  .se-d { background: #FFF8E6; color: #7a4e00; border-color: var(--gold); }
+  .se-e { background: #FFF0F0; color: #7a2010; border-color: var(--coral); }
+
+  /* ── REVEAL BUTTONS ──────────────────────────────────────────── */
+  .reveal-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+    padding: 8px 16px; border-radius: 999px; border: 2px solid; cursor: pointer;
+    font-family: "Nunito", sans-serif; font-weight: 800; font-size: 13px;
+    transition: all .2s; background: none;
+  }
+  .reveal-arrow { font-size: 12px; transition: transform .2s; }
+  .hint-btn  { border-color: var(--teal); color: var(--teal); background: #e8f7f7; }
+  .hint-btn:hover  { background: #c8eeee; }
+  .worked-btn { border-color: var(--s1); color: var(--s1); background: #EBF4FF; }
+  .worked-btn:hover { background: #d4e8ff; }
+  .answer-btn { border-color: var(--coral); color: #7a1a08; background: #fff0ee; margin-top: 10px; }
+  .answer-btn:hover { background: #ffd8d0; }
+  .starter-reveal-btn { border-color: var(--gold); color: #7a4e00; background: #FFFDE6; }
+  .starter-reveal-btn:hover { background: #fff3b0; }
+  .reveal-content {
+    display: none; margin-top: 10px; padding: 14px 18px; border-radius: 10px;
+    font-size: 14px; line-height: 1.65;
+    animation: fadeIn .3s ease;
+  }
+  .reveal-content.open { display: block; }
+  .reveal-content.hint-content  { background: #e8f7f7; border-left: 4px solid var(--teal); }
+  .reveal-content.worked-content{ background: #EBF4FF; border-left: 4px solid var(--s1); }
+  .reveal-content.answer-content{ background: #fff0ee; border-left: 4px solid var(--coral); }
+  .reveal-content.starter-content{ background: #FFFDE6; border-left: 4px solid var(--gold); }
+
+  /* ── NUMBER LINE INTERACTIVE ─────────────────────────────────── */
+  .nl-interactive {
+    background: var(--white);
+    border-radius: 14px;
+    border: 2px solid #dde6ee;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .nl-task-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 16px;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .nl-task-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+  .value-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .value-chip {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 2px solid;
+    cursor: grab;
+    user-select: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .value-chip:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(27,58,107,0.15); }
+  .value-chip.placed { opacity: 0.4; cursor: default; pointer-events: none; transform: none; }
+
+  .chip-frac { background: #EBF4FF; border-color: var(--s1); color: var(--s1); }
+  .chip-dec  { background: #FFF3E6; border-color: #E8954B; color: #C4621A; }
+  .chip-pct  { background: #E3F6EC; border-color: var(--green); color: #1a5030; }
+
+  /* ── EXIT TICKET ─────────────────────────────────────────────── */
+  .exit-ticket {
+    background: linear-gradient(135deg, #1B3A6B 0%, #14527a 100%);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .exit-ticket h3 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 20px;
+    color: var(--gold); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .exit-ticket p {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .exit-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 70px;
+    margin-bottom: 12px;
+    transition: border-color .2s;
+  }
+  .exit-input::placeholder { color: rgba(255,255,255,0.4); }
+  .exit-input:focus { outline: none; border-color: var(--gold); }
+  .exit-submit {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900; font-size: 14px;
+    padding: 10px 28px;
+    border: none; border-radius: 999px;
+    cursor: pointer; transition: all .2s;
+  }
+  .exit-submit:hover { background: #f5cc5a; transform: translateY(-2px); }
+  .exit-confirm {
+    display: none;
+    background: rgba(46,158,96,0.2);
+    border: 1px solid rgba(46,158,96,0.4);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #a8f0c8;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .exit-confirm.show { display: block; }
+
+  /* ── ACARA TAG ────────────────────────────────────────────────── */
+  .acara-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f5f0ff; color: var(--purple);
+    border: 1px solid var(--purple);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 12px;
+    padding: 4px 12px; border-radius: 999px;
+    letter-spacing: 0.5px;
+    margin-right: 6px; margin-bottom: 6px;
+  }
+
+  @media print {
+    .nav-bar { display: none !important; }
+    .section { display: block !important; }
+    .hero { background: var(--navy) !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-shapes">
+    <svg viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="20" y="80"  font-family="Arial" font-size="72" fill="white">½</text>
+      <text x="150" y="80" font-family="Arial" font-size="56" fill="white">0.5</text>
+      <text x="60"  y="180" font-family="Arial" font-size="64" fill="white">50%</text>
+      <circle cx="250" cy="200" r="35" fill="white" opacity="0.5"/>
+      <rect x="240" y="20" width="50" height="50" rx="8" fill="white" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">Year 6 Mathematics · Financial Maths Unit · AC9M6N04, N06, N07</span>
+      <h1>Lesson 1:<br><span>Fractions, Decimals &amp; Percentages</span></h1>
+      <p class="hero-sub">Financial Mathematics Unit · Term 2 · Lesson 1 of 14</p>
+      <div class="hero-meta">
+        <span class="hero-chip">⏱ 60 min</span>
+        <span class="hero-chip">🔍 Diagnostic + Explicit Teaching</span>
+        <span class="hero-chip">📊 Number Line</span>
+        <span class="hero-chip">🧠 Self-Directed Practice</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ NAV ════════════════════════════════════════════════════════════ -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showSection('overview')"    id="tab-overview">
+      <span class="tab-icon">🏠</span>Overview
+    </button>
+    <button class="nav-tab" onclick="showSection('intentions')"  id="tab-intentions">
+      <span class="tab-icon">🎯</span>Learning Intentions
+    </button>
+    <button class="nav-tab" onclick="showSection('diagnostic')"  id="tab-diagnostic">
+      <span class="tab-icon">📋</span>Diagnostic
+    </button>
+    <button class="nav-tab" onclick="showSection('launch')"      id="tab-launch">
+      <span class="tab-icon">🚀</span>Launch
+    </button>
+    <button class="nav-tab" onclick="showSection('teach')"       id="tab-teach">
+      <span class="tab-icon">📖</span>Explicit Teaching
+    </button>
+    <button class="nav-tab" onclick="showSection('practice')"    id="tab-practice">
+      <span class="tab-icon">🔀</span>Practice
+    </button>
+    <button class="nav-tab" onclick="showSection('exit')"        id="tab-exit">
+      <span class="tab-icon">🎟️</span>Exit Ticket
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══════════════════════════════════════════════════════════ -->
+<main class="main">
+
+
+<!-- ─── OVERVIEW ─────────────────────────────────────────────────────── -->
+<section class="section active" id="overview">
+
+  <div class="inquiry-banner">
+    <div class="ib-label">📌 Unit Inquiry Question</div>
+    <p>"How do we use <span>percentages, fractions and decimals</span> to make smart financial decisions?"</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#EBF4FF;">📋</div>
+      Lesson Overview — What happens today
+    </div>
+    <div class="teach-steps">
+      <div class="teach-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Diagnostic Warm-Up — What Do We Already Know?</div>
+          <div class="step-desc">Students rate their own confidence on three key skills and answer three quick questions. This gives the teacher useful information about where to focus and how to group students.</div>
+          <div class="teacher-note">
+            <strong>📌 Teacher Note</strong>
+            Collect the diagnostic at the end of Lesson 1 and compare it again at Lesson 8 (mid-point). Do not correct it in front of students — it is data, not a test. Use a quick show of fingers (1–5) to get a whole-class sense of confidence before moving on.
+          </div>
+          <span class="step-time">⏱ 15 min</span>
+        </div>
+      </div>
+      <div class="teach-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Launch — What Maths Is Hiding in This Receipt?</div>
+          <div class="step-desc">Students look at two real-world examples — a GST receipt and a sale price tag — and discuss with a partner: "What maths is happening here?" This introduces the unit inquiry question and activates curiosity before formal teaching.</div>
+          <span class="step-time">⏱ 5 min</span>
+        </div>
+      </div>
+      <div class="teach-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Explicit Teaching — C–R–A Sequence: Three Forms, One Value</div>
+          <div class="step-desc"><strong>CONCRETE:</strong> Students fold an A4 paper strip in half, then in half again, then open it — labelling each section as ½, ¼, ¾ and writing the matching decimal and percentage. They physically hold the fractions before the number line appears. <strong>REPRESENTATIONAL:</strong> Teacher models placing ½ = 0.5 = 50%, ¼ = 0.25 = 25%, ¾ = 0.75 = 75% on a large number line. Students transfer values from their strips to a personal number line. <strong>ABSTRACT:</strong> Introduce the conversion rules formally. Support students stay at concrete/representational; extension students move to abstract reasoning. Follow along with the Explicit Teaching tab.</div>
+          <div class="teacher-note">
+            <strong>📌 Teacher Note — C–R–A</strong>
+            Do not skip the paper folding — even students who already know the conversions benefit from the concrete grounding, as it builds conceptual understanding not just procedural recall. Ask students to hold up mini-whiteboards before you reveal number line placement: "Before I show you, where do you think ¾ goes?" Support students may work exclusively at the concrete/representational stages today.
+          </div>
+          <span class="step-time">⏱ 20 min</span>
+        </div>
+      </div>
+      <div class="teach-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Self-Directed Practice — Number Line Task</div>
+          <div class="step-desc">Students open the <strong>Practice tab</strong> and begin with Core Questions. After Q3 they self-assess: <em>Got it → Extension</em>; <em>Need support → Support tasks</em>. Each branch has worked examples, hints, and further challenge. Students are given time to grapple independently before the teacher offers support — productive struggle is expected and valued here. No one is labelled — students choose their own path.</div>
+          <div class="teacher-note">
+            <strong>📌 Teacher Note — Productive Struggle</strong>
+            Circulate to Support branch first — these students need the most contact time. Resist the urge to rescue students immediately — give them at least 2 minutes of independent grappling before you step in. Use QCAA SE language when giving feedback: prompt D students to <em>identify and name</em>; prompt C students to <em>explain their thinking</em>; prompt A/B students to work in <em>complex unfamiliar</em> contexts.
+          </div>
+          <span class="step-time">⏱ 15 min</span>
+        </div>
+      </div>
+      <div class="teach-step" style="border-bottom:none;">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Exit Ticket + Mathematician's Reflection</div>
+          <div class="step-desc">Students write: <em>"One thing I already knew…"</em> and <em>"One thing that surprised me today…"</em> Then a brief <strong>Mathematician's Reflection</strong>: <em>"As a mathematician today, I noticed that I…"</em> This third prompt builds students' identity as mathematical thinkers and gives the teacher qualitative data beyond content recall. Collected by teacher.</div>
+          <span class="step-time">⏱ 5 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#E3F6EC;">📦</div>
+      Materials Needed
+    </div>
+    <ul class="styled-list">
+      <li data-icon="💻">This HTML lesson file — open on class devices or projected on board</li>
+      <li data-icon="📄">Individual mini-whiteboards and markers (one per student)</li>
+      <li data-icon="📃">A4 paper strips — one per student, for the concrete folding activity (pre-cut into long strips, or students cut their own)</li>
+      <li data-icon="🧾">Printed receipts — photocopied GST receipts and/or sale tags (optional, or use the Launch tab visual)</li>
+      <li data-icon="📏">Large physical number line — 0 to 1 / 0% to 100% (or draw on whiteboard)</li>
+      <li data-icon="🃏">Fraction/decimal/percentage reference cards for support students</li>
+      <li data-icon="✏️">Pencils for written exit ticket</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#f5f0ff;">🔗</div>
+      ACARA Links
+    </div>
+    <p style="margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.6;">This lesson connects to the following ACARA v9 content descriptors:</p>
+    <span class="acara-tag">AC9M6N04</span>
+    <span class="acara-tag">AC9M6N06</span>
+    <span class="acara-tag">AC9M6N07</span>
+    <p style="margin-top:14px;font-size:14px;line-height:1.7;color:var(--text);">
+      <strong>AC9M6N04</strong> — Apply knowledge of place value to add and subtract decimals.<br>
+      <strong>AC9M6N06</strong> — Multiply and divide decimals by multiples of powers of 10.<br>
+      <strong>AC9M6N07</strong> — Solve problems involving finding a fraction, decimal or percentage of a quantity, including percentage discounts.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- ─── LEARNING INTENTIONS ──────────────────────────────────────────── -->
+<section class="section" id="intentions">
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#EBF4FF;">🎯</div>
+      Learning Intentions &amp; Success Criteria — Lesson 1
+    </div>
+    <p style="font-size:15px;color:var(--muted);margin-bottom:24px;line-height:1.6;">These are what we are working towards in today's lesson. You can check off the ones you feel confident about at the end.</p>
+
+    <div class="li-grid">
+      <div class="li-card intentions">
+        <h3>🎯 I Am Learning To…</h3>
+        <div class="li-item">
+          <span class="li-dot">1</span>
+          <span>Connect fractions, decimals and percentages and recognise they can all represent the same value.</span>
+        </div>
+        <div class="li-item">
+          <span class="li-dot">2</span>
+          <span>Place fractions, decimals and percentages in the correct position on a number line.</span>
+        </div>
+        <div class="li-item">
+          <span class="li-dot">3</span>
+          <span>Convert between simple fractions, decimals and percentages (e.g. ½ = 0.5 = 50%).</span>
+        </div>
+        <div class="li-item">
+          <span class="li-dot">4</span>
+          <span>See where fractions, decimals and percentages appear in everyday financial situations.</span>
+        </div>
+      </div>
+
+      <div class="li-card criteria">
+        <h3>✅ I Can Show This By…</h3>
+        <div class="li-item">
+          <span class="li-dot" style="background:var(--green);">✓</span>
+          <span>Placing at least 6 values correctly on a number line from 0 to 1.</span>
+        </div>
+        <div class="li-item">
+          <span class="li-dot" style="background:var(--green);">✓</span>
+          <span>Writing the fraction, decimal and percentage form for ½, ¼, ¾, 1/10.</span>
+        </div>
+        <div class="li-item">
+          <span class="li-dot" style="background:var(--green);">✓</span>
+          <span>Looking at a receipt and identifying which numbers are percentages, fractions or decimals.</span>
+        </div>
+        <div class="li-item">
+          <span class="li-dot" style="background:var(--green);">✓</span>
+          <span>Explaining in words why ½ and 0.5 and 50% all mean the same thing.</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;background:var(--bg);border-radius:12px;padding:20px 24px;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--navy);margin-bottom:12px;">📌 Connecting to the Big Picture</div>
+      <p style="font-size:14px;line-height:1.7;color:var(--text);">By the end of this unit, you will be using these three forms — fractions, decimals and percentages — to solve real financial problems like working out discounts, calculating GST, comparing deals, and planning within a budget. Today is the foundation.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── DIAGNOSTIC ───────────────────────────────────────────────────── -->
+<section class="section" id="diagnostic">
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#FFF9E6;">📋</div>
+      Warm-Up Diagnostic — What Do You Already Know?
+    </div>
+    <p style="font-size:15px;line-height:1.7;margin-bottom:24px;color:var(--text);">
+      This is <strong>not a test</strong> — it helps your teacher understand what you already know so they can plan the best lessons for you.
+      Be honest with your ratings! There are no wrong answers here.
+    </p>
+
+    <div style="background:var(--bg);border-radius:12px;padding:16px 20px;margin-bottom:28px;border-left:5px solid var(--gold);">
+      <strong style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:#7a4e00;">How to use this:</strong>
+      <p style="font-size:14px;line-height:1.6;color:var(--text);margin-top:4px;">For each skill below, click the number that shows how confident you feel right now. Then try the practice question. <strong>1 = I'm not sure at all</strong> and <strong>5 = I've got this!</strong></p>
+    </div>
+
+    <div class="diag-grid">
+      <!-- Skill 1 -->
+      <div class="diag-card">
+        <div class="diag-card-num">Skill 1</div>
+        <p>Converting between fractions, decimals and percentages<br><em style="font-size:13px;color:var(--muted);">(e.g. ½ = 0.5 = 50%)</em></p>
+        <div class="confidence-row" id="conf-1">
+          <button class="conf-btn" onclick="setConf(1,1)">1</button>
+          <button class="conf-btn" onclick="setConf(1,2)">2</button>
+          <button class="conf-btn" onclick="setConf(1,3)">3</button>
+          <button class="conf-btn" onclick="setConf(1,4)">4</button>
+          <button class="conf-btn" onclick="setConf(1,5)">5</button>
+        </div>
+        <div class="conf-label"><span>Not sure</span><span>Got it!</span></div>
+      </div>
+
+      <!-- Skill 2 -->
+      <div class="diag-card">
+        <div class="diag-card-num">Skill 2</div>
+        <p>Finding a percentage of a number<br><em style="font-size:13px;color:var(--muted);">(e.g. 50% of $80 = $40)</em></p>
+        <div class="confidence-row" id="conf-2">
+          <button class="conf-btn" onclick="setConf(2,1)">1</button>
+          <button class="conf-btn" onclick="setConf(2,2)">2</button>
+          <button class="conf-btn" onclick="setConf(2,3)">3</button>
+          <button class="conf-btn" onclick="setConf(2,4)">4</button>
+          <button class="conf-btn" onclick="setConf(2,5)">5</button>
+        </div>
+        <div class="conf-label"><span>Not sure</span><span>Got it!</span></div>
+      </div>
+
+      <!-- Skill 3 -->
+      <div class="diag-card">
+        <div class="diag-card-num">Skill 3</div>
+        <p>Working with money — reading prices and calculating change<br><em style="font-size:13px;color:var(--muted);">(e.g. $20 − $13.45 = ?)</em></p>
+        <div class="confidence-row" id="conf-3">
+          <button class="conf-btn" onclick="setConf(3,1)">1</button>
+          <button class="conf-btn" onclick="setConf(3,2)">2</button>
+          <button class="conf-btn" onclick="setConf(3,3)">3</button>
+          <button class="conf-btn" onclick="setConf(3,4)">4</button>
+          <button class="conf-btn" onclick="setConf(3,5)">5</button>
+        </div>
+        <div class="conf-label"><span>Not sure</span><span>Got it!</span></div>
+      </div>
+    </div>
+
+    <!-- Three quick questions -->
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:var(--navy);margin-bottom:16px;">
+      🖊️ Three Quick Questions — Try these on your whiteboard
+    </div>
+
+    <div class="diff-q" style="background:var(--bg);border-left-color:var(--teal);margin-bottom:12px;">
+      <div class="diff-q-num" style="color:var(--teal);">Question 1</div>
+      <p>Write three different ways to express the same value as one half.<br>
+      (Hint: there's a fraction, a decimal and a percentage form!)</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('diag-a1')">
+        <span>🔒 Show answer</span><span class="reveal-arrow">▼</span>
+      </button>
+      <div class="reveal-content answer-content" id="diag-a1">
+        <strong>Answer:</strong> ½ &nbsp;=&nbsp; 0.5 &nbsp;=&nbsp; 50%<br>
+        All three represent exactly the same amount — one half of a whole.
+      </div>
+    </div>
+
+    <div class="diff-q" style="background:var(--bg);border-left-color:var(--teal);margin-bottom:12px;">
+      <div class="diff-q-num" style="color:var(--teal);">Question 2</div>
+      <p>A jacket has a price tag that says <strong>$80</strong>. The store puts up a sign: <strong>"50% off today only!"</strong><br>
+      How much would you pay for the jacket?</p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('diag-a2')">
+        <span>🔒 Show answer</span><span class="reveal-arrow">▼</span>
+      </button>
+      <div class="reveal-content answer-content" id="diag-a2">
+        <strong>Answer:</strong> $40<br>
+        50% = ½, so half of $80 = $40. You would pay $40.
+      </div>
+    </div>
+
+    <div class="diff-q" style="background:var(--bg);border-left-color:var(--teal);margin-bottom:12px;">
+      <div class="diff-q-num" style="color:var(--teal);">Question 3</div>
+      <p>Put these values in order from smallest to largest:<br>
+      <strong>75% &nbsp;&nbsp; 0.3 &nbsp;&nbsp; ¼ &nbsp;&nbsp; 0.8 &nbsp;&nbsp; 10%</strong></p>
+      <button class="reveal-btn answer-btn" onclick="toggleReveal('diag-a3')">
+        <span>🔒 Show answer</span><span class="reveal-arrow">▼</span>
+      </button>
+      <div class="reveal-content answer-content" id="diag-a3">
+        <strong>Order:</strong> 10% (=0.1) &lt; ¼ (=0.25) &lt; 0.3 &lt; 75% (=0.75) &lt; 0.8<br>
+        The trick is to convert everything to decimals first so you can compare them easily.
+      </div>
+    </div>
+
+    <div class="teacher-note">
+      <strong>📌 Teacher — What to look for</strong>
+      Students who struggle to start Q3 may not yet be connecting the three forms. Students who write all three forms confidently in Q1 are ready for the extension pathway. Collect this page at the end of class and store it — you will use the same questions again at Lesson 8 to track growth.
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── LAUNCH ───────────────────────────────────────────────────────── -->
+<section class="section" id="launch">
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#FFF9E6;">🚀</div>
+      Launch — What Maths Is Hiding In This Receipt?
+    </div>
+    <p style="font-size:15px;line-height:1.7;margin-bottom:20px;color:var(--text);">
+      Before we start today, look at these two real-world examples with a partner.
+      <strong>Don't calculate anything yet</strong> — just look and talk.
+    </p>
+
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:var(--navy);margin-bottom:14px;">
+      💬 Discussion Question — talk to a partner for 2 minutes:
+    </div>
+    <div style="background:var(--bg);border-radius:12px;padding:18px 22px;border-left:5px solid var(--gold);margin-bottom:24px;font-size:16px;line-height:1.6;font-family:'Nunito',sans-serif;font-weight:700;color:var(--navy);">
+      "What maths is happening in these two examples? What questions could a mathematician ask about them?"
+    </div>
+
+    <div class="receipt-wrap">
+      <!-- Receipt 1: GST -->
+      <div class="receipt">
+        <div class="receipt-title">🧾 Bunnings Hardware — Tax Invoice</div>
+        <div class="receipt-row"><span>Garden hose (10m)</span><span>$27.26</span></div>
+        <div class="receipt-row"><span>Fertiliser bag</span><span>$15.45</span></div>
+        <div class="receipt-row"><span>Potting mix (20L)</span><span>$12.72</span></div>
+        <div class="receipt-row" style="border-top:1px solid #dde6ee;padding-top:8px;margin-top:8px;">
+          <span>Subtotal (excl. GST)</span><span>$50.39</span>
+        </div>
+        <div class="receipt-row highlight">
+          <span>GST (10%) <span class="tag tag-gst">GST</span></span>
+          <span>$5.04</span>
+        </div>
+        <div class="receipt-row" style="font-weight:900;color:var(--navy);font-size:16px;padding-top:6px;">
+          <span>TOTAL <span class="tag tag-total">TOTAL</span></span>
+          <span>$55.43</span>
+        </div>
+        <div class="receipt-question">
+          <strong>🤔 What do you notice?</strong>
+          What is GST? How did they get from $50.39 to $55.43? Where did the 10% come from?
+        </div>
+      </div>
+
+      <!-- Receipt 2: Sale tag -->
+      <div class="receipt">
+        <div class="receipt-title">🏷️ Kmart — Price Tag</div>
+        <div class="receipt-row"><span>Backpack</span></div>
+        <div style="margin:12px 0;text-align:center;">
+          <div style="font-size:14px;color:var(--muted);text-decoration:line-through;margin-bottom:4px;">Was: $45.00</div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:32px;color:var(--coral);">$31.50</div>
+          <div style="display:inline-block;background:var(--coral);color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;padding:5px 16px;border-radius:999px;margin-top:6px;">30% OFF <span class="tag tag-sale">SALE</span></div>
+        </div>
+        <div class="receipt-row" style="font-size:13px;color:var(--muted);margin-top:10px;">
+          <span>You save:</span><span>$13.50</span>
+        </div>
+        <div class="receipt-question">
+          <strong>🤔 What do you notice?</strong>
+          How do you get from $45 to $31.50? What does 30% off actually mean in dollars?
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg);border-radius:12px;padding:18px 22px;margin-top:8px;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--navy);margin-bottom:10px;">💡 Share: What questions came up?</div>
+      <p style="font-size:14px;line-height:1.7;color:var(--text);">After 2 minutes of talking with a partner, you'll share your questions with the class. There are no wrong observations — every question is useful.
+      The maths hiding in these receipts is what this <strong>whole unit</strong> is about.</p>
+    </div>
+
+    <div class="inquiry-banner" style="margin-top:20px;">
+      <div class="ib-label">📌 Unit Inquiry Question</div>
+      <p>"How do we use <span>percentages, fractions and decimals</span> to make smart financial decisions?"</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── EXPLICIT TEACHING ─────────────────────────────────────────────── -->
+<section class="section" id="teach">
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#EBF4FF;">📖</div>
+      Explicit Teaching — Three Forms, One Value
+    </div>
+    <p style="font-size:15px;line-height:1.7;margin-bottom:20px;color:var(--text);">
+      Today's teaching follows a <strong>Concrete → Representational → Abstract</strong> sequence. Start with the folding activity, then the number line, then the conversion rules.
+    </p>
+
+    <!-- CONCRETE stage -->
+    <div style="background:linear-gradient(135deg,#FFF9E6,#FFF3CC);border-radius:14px;padding:24px 28px;margin-bottom:20px;border:2px solid var(--gold);">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#7a4e00;margin-bottom:8px;">🟡 Stage 1 — Concrete: Paper Folding</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:18px;color:var(--navy);margin-bottom:12px;">You need: one paper strip</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:rgba(255,255,255,0.7);border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.7;">
+          <strong>Step 1:</strong> Fold your strip in half. Open it. The fold line shows <strong>½</strong>. Write ½ on each section. Write 0.5 and 50% underneath.
+        </div>
+        <div style="background:rgba(255,255,255,0.7);border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.7;">
+          <strong>Step 2:</strong> Fold in half again (4 equal parts). Open it. Now you can see <strong>¼, ½, ¾</strong>. Label each fold. Write the matching decimal and percentage below each one.
+        </div>
+        <div style="background:rgba(255,255,255,0.7);border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.7;">
+          <strong>Step 3:</strong> Hold up your strip. Point to ¾. Now point to 75%. Now point to 0.75. They are all the same point on the strip — <strong>the same value, written three different ways</strong>.
+        </div>
+      </div>
+      <div style="margin-top:14px;background:rgba(232,184,75,0.15);border-radius:8px;padding:10px 14px;font-size:13px;color:#7a4e00;">
+        <strong>📌 Teacher — concrete stage:</strong> Don't rush past this. Even students who already know the conversions benefit from physically holding the fractions before the abstract rules appear. Support students may stay here longer and use their strip during practice.
+      </div>
+    </div>
+
+    <!-- REPRESENTATIONAL stage label -->
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--s1);margin-bottom:12px;">🔵 Stage 2 — Representational: The Number Line</div>
+
+    <!-- Big idea -->
+    <div style="background:linear-gradient(135deg,#1B3A6B,#14527a);border-radius:14px;padding:24px 28px;margin-bottom:24px;color:#fff;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:8px;">💡 The Big Idea</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;line-height:1.4;">
+        A fraction, a decimal and a percentage can all represent the <span style="color:var(--gold);">same value</span>.<br>
+        They are different ways of writing the same number.
+      </div>
+    </div>
+
+    <!-- Three forms: ½ = 0.5 = 50% -->
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:var(--navy);margin-bottom:16px;">
+      📌 The Benchmark Values — Memorise These
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
+      <!-- Row: ½ -->
+      <div style="background:var(--bg);border-radius:12px;padding:16px 20px;border:2px solid #dde6ee;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--s1);">½</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:#C4621A;">0.5</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--green);">50%</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">One half — halfway between 0 and 1</p>
+      </div>
+      <!-- Row: ¼ -->
+      <div style="background:var(--bg);border-radius:12px;padding:16px 20px;border:2px solid #dde6ee;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--s1);">¼</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:#C4621A;">0.25</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--green);">25%</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">One quarter — one of four equal parts</p>
+      </div>
+      <!-- Row: ¾ -->
+      <div style="background:var(--bg);border-radius:12px;padding:16px 20px;border:2px solid #dde6ee;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--s1);">¾</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:#C4621A;">0.75</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--green);">75%</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">Three quarters — three of four equal parts</p>
+      </div>
+      <!-- Row: 1/10 -->
+      <div style="background:var(--bg);border-radius:12px;padding:16px 20px;border:2px solid #dde6ee;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--s1);">1/10</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:#C4621A;">0.1</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;color:var(--muted);">=</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--green);">10%</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">One tenth — very useful for GST calculations!</p>
+      </div>
+    </div>
+
+    <!-- The number line -->
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:var(--navy);margin-bottom:16px;">
+      📏 The Number Line — All Three Forms Together
+    </div>
+    <div class="frac-wall-wrap">
+      <svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" style="background:#fafbfd;">
+        <!-- Background -->
+        <rect width="700" height="180" fill="#fafbfd"/>
+        <!-- Number line -->
+        <line x1="60" y1="90" x2="640" y2="90" stroke="#1B3A6B" stroke-width="3"/>
+        <!-- Arrow ends -->
+        <polygon points="640,90 625,83 625,97" fill="#1B3A6B"/>
+        <polygon points="60,90 75,83 75,97" fill="#1B3A6B"/>
+
+        <!-- Tick marks and labels at 0 -->
+        <line x1="80" y1="82" x2="80" y2="98" stroke="#1B3A6B" stroke-width="2.5"/>
+        <text x="80" y="115" font-family="Nunito" font-weight="900" font-size="13" fill="#2980B9" text-anchor="middle">0</text>
+        <text x="80" y="130" font-family="Nunito" font-weight="700" font-size="12" fill="#C4621A" text-anchor="middle">0.0</text>
+        <text x="80" y="145" font-family="Nunito" font-weight="700" font-size="12" fill="#2E9E60" text-anchor="middle">0%</text>
+
+        <!-- 1/10 = 0.1 = 10% -->
+        <line x1="134" y1="84" x2="134" y2="96" stroke="#888" stroke-width="1.5"/>
+        <text x="134" y="115" font-family="Nunito" font-weight="900" font-size="12" fill="#2980B9" text-anchor="middle">1/10</text>
+        <text x="134" y="129" font-family="Nunito" font-weight="700" font-size="11" fill="#C4621A" text-anchor="middle">0.1</text>
+        <text x="134" y="143" font-family="Nunito" font-weight="700" font-size="11" fill="#2E9E60" text-anchor="middle">10%</text>
+
+        <!-- ¼ = 0.25 = 25% -->
+        <line x1="215" y1="82" x2="215" y2="98" stroke="#2980B9" stroke-width="2"/>
+        <text x="215" y="115" font-family="Nunito" font-weight="900" font-size="13" fill="#2980B9" text-anchor="middle">¼</text>
+        <text x="215" y="130" font-family="Nunito" font-weight="700" font-size="12" fill="#C4621A" text-anchor="middle">0.25</text>
+        <text x="215" y="145" font-family="Nunito" font-weight="700" font-size="12" fill="#2E9E60" text-anchor="middle">25%</text>
+
+        <!-- ½ = 0.5 = 50% -->
+        <line x1="360" y1="78" x2="360" y2="102" stroke="#1B3A6B" stroke-width="3"/>
+        <rect x="320" y="56" width="80" height="22" rx="6" fill="#1B3A6B"/>
+        <text x="360" y="71" font-family="Nunito" font-weight="900" font-size="12" fill="white" text-anchor="middle">halfway!</text>
+        <text x="360" y="115" font-family="Nunito" font-weight="900" font-size="14" fill="#2980B9" text-anchor="middle">½</text>
+        <text x="360" y="131" font-family="Nunito" font-weight="700" font-size="12" fill="#C4621A" text-anchor="middle">0.5</text>
+        <text x="360" y="146" font-family="Nunito" font-weight="700" font-size="12" fill="#2E9E60" text-anchor="middle">50%</text>
+
+        <!-- ¾ = 0.75 = 75% -->
+        <line x1="505" y1="82" x2="505" y2="98" stroke="#2980B9" stroke-width="2"/>
+        <text x="505" y="115" font-family="Nunito" font-weight="900" font-size="13" fill="#2980B9" text-anchor="middle">¾</text>
+        <text x="505" y="130" font-family="Nunito" font-weight="700" font-size="12" fill="#C4621A" text-anchor="middle">0.75</text>
+        <text x="505" y="145" font-family="Nunito" font-weight="700" font-size="12" fill="#2E9E60" text-anchor="middle">75%</text>
+
+        <!-- 1 = 1.0 = 100% -->
+        <line x1="620" y1="82" x2="620" y2="98" stroke="#1B3A6B" stroke-width="2.5"/>
+        <text x="620" y="115" font-family="Nunito" font-weight="900" font-size="13" fill="#2980B9" text-anchor="middle">1</text>
+        <text x="620" y="130" font-family="Nunito" font-weight="700" font-size="12" fill="#C4621A" text-anchor="middle">1.0</text>
+        <text x="620" y="145" font-family="Nunito" font-weight="700" font-size="12" fill="#2E9E60" text-anchor="middle">100%</text>
+
+        <!-- Colour legend top -->
+        <rect x="200" y="8" width="14" height="14" rx="3" fill="#2980B9"/>
+        <text x="218" y="19" font-family="Nunito" font-size="12" font-weight="700" fill="#2980B9">Fraction</text>
+        <rect x="300" y="8" width="14" height="14" rx="3" fill="#C4621A"/>
+        <text x="318" y="19" font-family="Nunito" font-size="12" font-weight="700" fill="#C4621A">Decimal</text>
+        <rect x="400" y="8" width="14" height="14" rx="3" fill="#2E9E60"/>
+        <text x="418" y="19" font-family="Nunito" font-size="12" font-weight="700" fill="#2E9E60">Percentage</text>
+      </svg>
+    </div>
+
+    <!-- How to convert -->
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin:20px 0 14px;">🟢 Stage 3 — Abstract: Conversion Rules</div>
+    <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:var(--navy);margin-bottom:14px;">
+      🔄 How To Convert Between Forms</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+      <div style="background:#EBF4FF;border-radius:12px;padding:18px;border-left:4px solid var(--s1);">
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:var(--s1);margin-bottom:10px;">Fraction → Percentage</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--text);">
+          Multiply the fraction by 100.<br>
+          <strong>¾ × 100 = 75%</strong><br>
+          <em style="font-size:13px;color:var(--muted);">Or: numerator ÷ denominator × 100</em>
+        </p>
+      </div>
+      <div style="background:#FFF3E6;border-radius:12px;padding:18px;border-left:4px solid #E8954B;">
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:#C4621A;margin-bottom:10px;">Percentage → Decimal</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--text);">
+          Divide by 100 (move decimal point 2 places left).<br>
+          <strong>75% ÷ 100 = 0.75</strong><br>
+          <em style="font-size:13px;color:var(--muted);">Think: 75% means "75 out of 100"</em>
+        </p>
+      </div>
+      <div style="background:#E3F6EC;border-radius:12px;padding:18px;border-left:4px solid var(--green);">
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:var(--green);margin-bottom:10px;">Decimal → Percentage</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--text);">
+          Multiply by 100 (move decimal point 2 places right).<br>
+          <strong>0.75 × 100 = 75%</strong><br>
+          <em style="font-size:13px;color:var(--muted);">Think: × 100 = move the point right twice</em>
+        </p>
+      </div>
+      <div style="background:#f5f0ff;border-radius:12px;padding:18px;border-left:4px solid var(--purple);">
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:var(--purple);margin-bottom:10px;">The % Sign</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--text);">
+          "Per cent" means <strong>"out of 100"</strong>.<br>
+          75% = 75 out of 100 = 75/100 = ¾<br>
+          <em style="font-size:13px;color:var(--muted);">The % symbol always means ÷ 100</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="teacher-note">
+      <strong>📌 Teacher — Pause for whiteboard check</strong>
+      After explaining conversions, pose these three on the board simultaneously: "Write 0.6 as a percentage", "Write 40% as a decimal", "Write 3/5 as a percentage." Students write answers on whiteboards, all reveal at once. This avoids hands-up bias and gives you an instant read of the room.
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PRACTICE ──────────────────────────────────────────────────────── -->
+<section class="section" id="practice">
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#E3F6EC;">🔀</div>
+      Practice — Number Line Task
+    </div>
+
+    <div class="diff-intro">
+      <p>Work through the Core Questions below. After Q3, pause and check in with yourself — then choose your path. All pathways are good pathways.</p>
+    </div>
+
+    <!-- CORE -->
+    <div class="diff-level core">
+      <div class="diff-level-hdr">
+        <span class="diff-level-badge">Core</span>
+        <span class="diff-level-title">Everyone starts here</span>
+      </div>
+      <div class="diff-level-sub">
+        <span class="diff-se-tag se-c">C Standard</span>
+        Identifying, placing and converting between forms in simple familiar situations.
+      </div>
+
+      <div class="diff-q">
+        <div class="diff-q-num">Q1 — Place It</div>
+        <p>On your number line (0 to 1), mark the position of each value below. Write the matching fraction, decimal AND percentage next to each point.</p>
+        <p style="margin-top:8px;"><strong>Values to place:</strong> &nbsp; ½ &nbsp;&nbsp; ¼ &nbsp;&nbsp; ¾ &nbsp;&nbsp; 0.1 &nbsp;&nbsp; 25% &nbsp;&nbsp; 0.9</p>
+        <button class="reveal-btn hint-btn" onclick="toggleReveal('c-q1-hint')">
+          <span>💡 Hint — how to start</span><span class="reveal-arrow">▼</span>
+        </button>
+        <div class="reveal-content hint-content" id="c-q1-hint">
+          First draw a line from 0 to 1. Mark 0 at the left end and 1 at the right end.
+          Mark the halfway point — that is <strong>½ = 0.5 = 50%</strong>.
+          Now split each half in half again to find ¼ and ¾.
+          For 0.1: it is very close to 0 — just one tenth of the way along.
+        </div>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('c-q1-ans')">
+          <span>🔒 Check my answer</span><span class="reveal-arrow">▼</span>
+        </button>
+        <div class="reveal-content answer-content" id="c-q1-ans">
+          From left to right: <strong>0.1 (=1/10=10%)</strong> → <strong>¼ (=0.25=25%)</strong> → <strong>½ (=0.5=50%)</strong> → <strong>¾ (=0.75=75%)</strong> → <strong>0.9 (=9/10=90%)</strong>
+        </div>
+      </div>
+
+      <div class="diff-q">
+        <div class="diff-q-num">Q2 — Convert the Table</div>
+        <p>Complete the table. Fill in the missing form for each row.</p>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;">
+            <thead>
+              <tr style="background:var(--navy);color:#fff;">
+                <th style="padding:10px 14px;text-align:left;border-radius:8px 0 0 0;">Fraction</th>
+                <th style="padding:10px 14px;text-align:left;">Decimal</th>
+                <th style="padding:10px 14px;text-align:left;border-radius:0 8px 0 0;">Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:var(--bg);">
+                <td style="padding:10px 14px;font-weight:700;">½</td>
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+              </tr>
+              <tr style="background:var(--white);">
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+                <td style="padding:10px 14px;font-weight:700;">0.25</td>
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+              </tr>
+              <tr style="background:var(--bg);">
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+                <td style="padding:10px 14px;font-weight:700;">75%</td>
+              </tr>
+              <tr style="background:var(--white);">
+                <td style="padding:10px 14px;font-weight:700;">1/10</td>
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+                <td style="padding:10px 14px;color:var(--muted);">___</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('c-q2-ans')" style="margin-top:14px;">
+          <span>🔒 Check my answers</span><span class="reveal-arrow">▼</span>
+        </button>
+        <div class="reveal-content answer-content" id="c-q2-ans">
+          Row 1: ½ = <strong>0.5</strong> = <strong>50%</strong><br>
+          Row 2: <strong>¼</strong> = 0.25 = <strong>25%</strong><br>
+          Row 3: <strong>¾</strong> = <strong>0.75</strong> = 75%<br>
+          Row 4: 1/10 = <strong>0.1</strong> = <strong>10%</strong>
+        </div>
+      </div>
+
+      <div class="diff-q">
+        <div class="diff-q-num">Q3 — Order Them</div>
+        <p>Put these values in order from <strong>smallest to largest</strong>. Show how you worked it out.</p>
+        <p style="margin-top:8px;font-size:15px;"><strong>80% &nbsp;&nbsp; ⅓ &nbsp;&nbsp; 0.45 &nbsp;&nbsp; ¾ &nbsp;&nbsp; 20%</strong></p>
+        <button class="reveal-btn hint-btn" onclick="toggleReveal('c-q3-hint')">
+          <span>💡 Hint</span><span class="reveal-arrow">▼</span>
+        </button>
+        <div class="reveal-content hint-content" id="c-q3-hint">
+          The easiest way to compare values in different forms is to convert them all to decimals first.
+          ⅓ as a decimal is approximately 0.333...
+          Once everything is a decimal, just put them in size order.
+        </div>
+        <button class="reveal-btn answer-btn" onclick="toggleReveal('c-q3-ans')">
+          <span>🔒 Check my answer</span><span class="reveal-arrow">▼</span>
+        </button>
+        <div class="reveal-content answer-content" id="c-q3-ans">
+          Convert everything to decimals: 80%=0.80, ⅓≈0.333, 0.45, ¾=0.75, 20%=0.20<br>
+          <strong>Order: 20% &lt; ⅓ &lt; 0.45 &lt; ¾ &lt; 80%</strong>
+        </div>
+      </div>
+
+      <!-- Gate -->
+      <div class="diff-gate">
+        <span class="diff-gate-q">✋ Pause after Q3. How did you go?</span>
+        <button class="gate-btn got"  onclick="openBranch('branch-ext')">✅ I've got it — give me more challenge</button>
+        <button class="gate-btn help" onclick="openBranch('branch-sup')">🤔 I need some support first</button>
+      </div>
+    </div><!-- end core -->
+
+
+    <!-- EXTENSION (B — Complex Familiar) -->
+    <div class="diff-branch" id="branch-ext">
+      <div class="diff-level ext">
+        <div class="diff-level-hdr">
+          <span class="diff-level-badge">Extension</span>
+          <span class="diff-level-title">Complex Familiar — explain and connect</span>
+        </div>
+        <div class="diff-level-sub">
+          <span class="diff-se-tag se-b">B Standard</span>
+          Accurate identification, description and connection of concepts in complex familiar situations.
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">E1 — Challenge Ordering</div>
+          <p>Put these values in order from smallest to largest. Show all your working clearly.</p>
+          <p style="margin-top:8px;font-size:15px;"><strong>⅜ &nbsp;&nbsp; 37% &nbsp;&nbsp; 0.36 &nbsp;&nbsp; 3/8 &nbsp;&nbsp; 0.4 &nbsp;&nbsp; 35%</strong></p>
+          <p style="margin-top:8px;font-size:13px;color:var(--muted);">Hint: some of these are closer together than they look!</p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('e1-ans')">
+            <span>🔒 Check my answer</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content answer-content" id="e1-ans">
+            Convert all to decimals: 35%=0.350, 0.36, 37%=0.370, ⅜=0.375 (same as 3/8), 0.4<br>
+            <strong>Order: 35% &lt; 0.36 &lt; 37% &lt; ⅜ &lt; 0.4</strong><br>
+            Note: ⅜ and 37% are very close — only 0.005 apart!
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">E2 — Write Your Own</div>
+          <p>Create a conversion challenge for a partner. You must include:</p>
+          <ul style="margin:8px 0 0 18px;font-size:14px;line-height:1.8;">
+            <li>At least one non-standard fraction (not ½, ¼, ¾ or 1/10)</li>
+            <li>At least one decimal and one percentage</li>
+            <li>Values that are close together (to make ordering tricky)</li>
+          </ul>
+          <p style="margin-top:8px;font-size:14px;color:var(--text);">Write down your challenge AND your answer, then swap with a partner to check.</p>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">E3 — Connect to Finance</div>
+          <p>Look back at the two receipts in the Launch tab. For each receipt, write down every fraction, decimal or percentage you can find. For each one, write it in all three forms.</p>
+          <p style="margin-top:8px;font-size:14px;color:var(--muted);">For example: GST is 10% = 0.1 = 1/10 of the price.</p>
+          <button class="reveal-btn starter-reveal-btn" onclick="toggleReveal('e3-starter')">
+            <span>💬 Sentence starter</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content starter-content" id="e3-starter">
+            "The [GST / discount / saving] on the [receipt / price tag] is shown as [percentage]. This is the same as [decimal] or [fraction] of the total price."
+          </div>
+        </div>
+
+        <div class="diff-gate">
+          <span class="diff-gate-q">Still going strong? 💪</span>
+          <button class="gate-btn got" onclick="openBranch('branch-deep')">✅ Yes — I want the deep challenge</button>
+        </div>
+      </div>
+    </div><!-- end ext -->
+
+
+    <!-- DEEP CHALLENGE (A — Complex Unfamiliar) -->
+    <div class="diff-branch" id="branch-deep">
+      <div class="diff-level deep">
+        <div class="diff-level-hdr">
+          <span class="diff-level-badge">Deep Challenge</span>
+          <span class="diff-level-title">Complex Unfamiliar — investigate and generalise</span>
+        </div>
+        <div class="diff-level-sub">
+          <span class="diff-se-tag se-a">A Standard</span>
+          Comprehensive explanation of mathematical thinking in complex unfamiliar situations.
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">★1 — Investigate: Terminating vs Repeating</div>
+          <p>When you convert a fraction to a decimal, the result is either a <strong>terminating decimal</strong> (it stops, like 0.75) or a <strong>repeating decimal</strong> (it goes on forever, like 0.333…).</p>
+          <p style="margin-top:8px;">Test these five fractions by converting them to decimals: <strong>½, ⅓, ¼, ⅙, 1/8</strong></p>
+          <p style="margin-top:8px;">Can you spot a pattern? What is it about the denominator that determines whether the decimal terminates or repeats?</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="reveal-btn hint-btn" onclick="toggleReveal('deep-h1')"><span>💡 Hint 1</span><span class="reveal-arrow">▼</span></button>
+            <button class="reveal-btn hint-btn" onclick="toggleReveal('deep-h2')"><span>💡 Hint 2</span><span class="reveal-arrow">▼</span></button>
+          </div>
+          <div class="reveal-content hint-content" id="deep-h1">
+            Look at the denominator of each fraction (the bottom number). What are its prime factors? For example: 4 = 2 × 2. Does 2 appear in it?
+          </div>
+          <div class="reveal-content hint-content" id="deep-h2">
+            Fractions whose denominators only have prime factors of 2 and/or 5 will always give terminating decimals. Any other prime factor (like 3, 7, 11…) causes a repeating decimal. Try to verify this with your five examples.
+          </div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('deep-a1')">
+            <span>🔒 Show answer — only with teacher permission</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content answer-content" id="deep-a1">
+            ½ = 0.5 (terminates — denominator 2, only prime factor is 2)<br>
+            ⅓ = 0.333… (repeats — denominator 3, prime factor is 3)<br>
+            ¼ = 0.25 (terminates — denominator 4 = 2², only prime factor is 2)<br>
+            ⅙ = 0.1666… (repeats — denominator 6 = 2×3, has a factor of 3)<br>
+            1/8 = 0.125 (terminates — denominator 8 = 2³, only prime factor is 2)<br><br>
+            <strong>Rule:</strong> A fraction terminates as a decimal if and only if its denominator (in lowest terms) has no prime factors other than 2 and 5.
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">★2 — Explain to a Younger Student</div>
+          <p>Imagine explaining to a Year 4 student why ½ = 0.5 = 50% — why are they all the same?</p>
+          <p style="margin-top:8px;">Write a clear explanation that does NOT use the words "convert" or "calculate". You must use at least one diagram or visual in your explanation.</p>
+          <p style="margin-top:8px;font-size:13px;color:var(--muted);">This is harder than it sounds — it forces you to really understand WHY, not just HOW.</p>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">★3 — Open Problem</div>
+          <p>Is there a fraction that cannot be written as a percentage? Think carefully and investigate. Write your conjecture (your prediction) and then test it with at least three examples. Write a conclusion: <em>always, sometimes or never?</em> Justify with evidence.</p>
+        </div>
+
+      </div>
+    </div><!-- end deep -->
+
+
+    <!-- SUPPORT (Scaffolded) -->
+    <div class="diff-branch" id="branch-sup">
+      <div class="diff-level sup">
+        <div class="diff-level-hdr">
+          <span class="diff-level-badge">Support</span>
+          <span class="diff-level-title">Scaffolded — let's build it up step by step</span>
+        </div>
+        <div class="diff-level-sub">
+          <span class="diff-se-tag se-d">D Standard</span>
+          Partial identification and description in simple familiar situations — with scaffolded steps.
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">S1 — The Fraction Wall</div>
+          <p>Look at this fraction wall. Each row shows one whole split into equal parts. Use it to answer the questions below.</p>
+          <div class="frac-wall-wrap" style="margin:12px 0;">
+            <svg viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="150" fill="#fafbfd"/>
+              <!-- Row: 1 whole -->
+              <rect x="10" y="10" width="480" height="28" fill="#EBF4FF" stroke="#2980B9" stroke-width="2"/>
+              <text x="250" y="28" font-family="Nunito" font-weight="900" font-size="14" fill="#2980B9" text-anchor="middle">1 whole = 100%</text>
+              <!-- Row: halves -->
+              <rect x="10" y="44" width="240" height="28" fill="#D6EEFF" stroke="#2980B9" stroke-width="1.5"/>
+              <rect x="250" y="44" width="240" height="28" fill="#D6EEFF" stroke="#2980B9" stroke-width="1.5"/>
+              <text x="130" y="62" font-family="Nunito" font-weight="900" font-size="14" fill="#2980B9" text-anchor="middle">½ = 0.5 = 50%</text>
+              <text x="370" y="62" font-family="Nunito" font-weight="900" font-size="14" fill="#2980B9" text-anchor="middle">½ = 0.5 = 50%</text>
+              <!-- Row: quarters -->
+              <rect x="10" y="78" width="120" height="28" fill="#C8E6FF" stroke="#2980B9" stroke-width="1.5"/>
+              <rect x="130" y="78" width="120" height="28" fill="#C8E6FF" stroke="#2980B9" stroke-width="1.5"/>
+              <rect x="250" y="78" width="120" height="28" fill="#C8E6FF" stroke="#2980B9" stroke-width="1.5"/>
+              <rect x="370" y="78" width="120" height="28" fill="#C8E6FF" stroke="#2980B9" stroke-width="1.5"/>
+              <text x="70" y="96" font-family="Nunito" font-weight="900" font-size="12" fill="#1a5a90" text-anchor="middle">¼ = 25%</text>
+              <text x="190" y="96" font-family="Nunito" font-weight="900" font-size="12" fill="#1a5a90" text-anchor="middle">¼ = 25%</text>
+              <text x="310" y="96" font-family="Nunito" font-weight="900" font-size="12" fill="#1a5a90" text-anchor="middle">¼ = 25%</text>
+              <text x="430" y="96" font-family="Nunito" font-weight="900" font-size="12" fill="#1a5a90" text-anchor="middle">¼ = 25%</text>
+              <!-- Row: tenths -->
+              <rect x="10" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="58" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="106" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="154" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="202" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="250" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="298" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="346" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="394" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <rect x="442" y="112" width="48" height="28" fill="#E3F6EC" stroke="#2E9E60" stroke-width="1.5"/>
+              <text x="34"  y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">1/10</text>
+              <text x="82"  y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">2/10</text>
+              <text x="130" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">3/10</text>
+              <text x="178" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">4/10</text>
+              <text x="226" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">5/10</text>
+              <text x="274" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">6/10</text>
+              <text x="322" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">7/10</text>
+              <text x="370" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">8/10</text>
+              <text x="418" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">9/10</text>
+              <text x="466" y="130" font-family="Nunito" font-weight="700" font-size="10" fill="#1a5030" text-anchor="middle">10/10</text>
+            </svg>
+          </div>
+          <p style="font-size:14px;line-height:1.7;">Using the fraction wall, answer these questions on your whiteboard:</p>
+          <ul style="margin:8px 0 0 20px;font-size:14px;line-height:2;">
+            <li>How many quarters equal one half?</li>
+            <li>How many tenths equal one quarter?</li>
+            <li>Which is bigger: 3/10 or ¼?</li>
+          </ul>
+          <div class="scaffold">
+            <strong>💡 Tip</strong>
+            Look at which rows line up with each other. For example, ½ takes up 2 of the quarter sections. So ½ = 2 quarters.
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">S2 — Fill the Gaps</div>
+          <p>Complete these using the word bank below. Write on your whiteboard.</p>
+          <div style="background:rgba(232,101,75,0.06);border-radius:8px;padding:10px 14px;margin:10px 0;font-style:italic;font-size:14px;color:var(--text);">
+            Word bank: [ 0.5 &nbsp;|&nbsp; 50% &nbsp;|&nbsp; 0.25 &nbsp;|&nbsp; 25% &nbsp;|&nbsp; 0.75 &nbsp;|&nbsp; 75% &nbsp;|&nbsp; 0.1 &nbsp;|&nbsp; 10% ]
+          </div>
+          <p style="font-size:14px;line-height:2.2;">
+            ½ = ___ = ___<br>
+            ¼ = ___ = ___<br>
+            ¾ = ___ = ___<br>
+            1/10 = ___ = ___
+          </p>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('s2-ans')">
+            <span>🔒 Check my answers</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content answer-content" id="s2-ans">
+            ½ = <strong>0.5</strong> = <strong>50%</strong><br>
+            ¼ = <strong>0.25</strong> = <strong>25%</strong><br>
+            ¾ = <strong>0.75</strong> = <strong>75%</strong><br>
+            1/10 = <strong>0.1</strong> = <strong>10%</strong>
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">S3 — One Number, Three Ways</div>
+          <p>Your teacher will show a value. Write it three different ways — as a fraction, a decimal and a percentage.</p>
+          <div class="scaffold">
+            <strong>💡 Remember</strong>
+            Fraction → divide (top ÷ bottom)<br>
+            Decimal → percentage: multiply by 100<br>
+            Percentage → decimal: divide by 100
+          </div>
+        </div>
+
+        <div class="diff-gate">
+          <span class="diff-gate-q">How are you feeling now?</span>
+          <button class="gate-btn got"  onclick="openBranch('branch-consol')">✅ Better — try the consolidation tasks</button>
+          <button class="gate-btn help" onclick="openBranch('branch-basic')">🤔 I want to start even more simply</button>
+        </div>
+      </div>
+    </div><!-- end sup -->
+
+
+    <!-- CONSOLIDATION (D→C) -->
+    <div class="diff-branch" id="branch-consol">
+      <div class="diff-level consol">
+        <div class="diff-level-hdr">
+          <span class="diff-level-badge">Consolidation</span>
+          <span class="diff-level-title">Bridging to Core — three forms in context</span>
+        </div>
+        <div class="diff-level-sub">
+          <span class="diff-se-tag se-d">D → C</span>Building towards full identification and conversion in simple familiar situations.
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">C1 — The Money Connection</div>
+          <p>If you have $1.00 as your "whole":</p>
+          <ul style="margin:8px 0 0 20px;font-size:14px;line-height:2.2;">
+            <li>How much money is ½ of $1? Write it as a decimal and a percentage.</li>
+            <li>How much money is ¼ of $1? Write it as a decimal and a percentage.</li>
+            <li>How much money is 10% of $1? Write it as a fraction and a decimal.</li>
+          </ul>
+          <div class="scaffold" style="background:rgba(13,115,119,0.07);border-color:rgba(13,115,119,0.2);">
+            <strong style="color:var(--teal);">💡 Tip</strong>
+            Think of $1 = 100 cents. ½ of 100c = 50c = $0.50 = 50%. Now try the others the same way.
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">C2 — True or False?</div>
+          <p>Decide if each statement is true or false. Write your answer and explain why.</p>
+          <ul style="margin:8px 0 0 20px;font-size:14px;line-height:2.4;">
+            <li>0.5 is bigger than 50%</li>
+            <li>¾ is the same as 75%</li>
+            <li>10% is the same as 0.01</li>
+            <li>0.25 is smaller than ¼</li>
+          </ul>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('c2-ans')">
+            <span>🔒 Check my answers</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content answer-content" id="c2-ans">
+            FALSE — 0.5 = 50%, so they are equal, not one bigger than the other.<br>
+            TRUE — ¾ = 0.75 = 75% ✓<br>
+            FALSE — 10% = 0.10, not 0.01. (0.01 = 1%)<br>
+            FALSE — 0.25 = ¼, so they are exactly equal.
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">C3 — Back to the Receipts</div>
+          <p>Go back to the Launch tab and look at the Bunnings receipt. The GST is 10%.</p>
+          <p style="margin-top:8px;">Write 10% in two other forms. Then explain: if the subtotal was $50.39, why is the GST $5.04 and not exactly $5.039?</p>
+          <div class="scaffold" style="background:rgba(13,115,119,0.07);border-color:rgba(13,115,119,0.2);">
+            <strong style="color:var(--teal);">💡 Tip</strong>
+            10% = 1/10 = 0.1. So 10% of $50.39 = $50.39 × 0.1 = $5.039. The receipt rounds this to the nearest cent: $5.04.
+          </div>
+        </div>
+      </div>
+    </div><!-- end consol -->
+
+
+    <!-- BASIC (E→D) -->
+    <div class="diff-branch" id="branch-basic">
+      <div class="diff-level sup" style="border-color:var(--coral);border-width:2.5px;">
+        <div class="diff-level-hdr">
+          <span class="diff-level-badge" style="background:#7a2010;">Starting Point</span>
+          <span class="diff-level-title">Foundation — one step at a time</span>
+        </div>
+        <div class="diff-level-sub">
+          <span class="diff-se-tag se-e">E → D</span>Identifying and naming with full support and visual aids.
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">B1 — Name the Form</div>
+          <p>Look at these four examples. For each one, circle whether it is a <strong>Fraction</strong>, <strong>Decimal</strong> or <strong>Percentage</strong>.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+            <div style="background:var(--bg);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--navy);margin-bottom:8px;">½</div>
+              <div style="font-size:13px;color:var(--muted);">Fraction &nbsp;/&nbsp; Decimal &nbsp;/&nbsp; Percentage?</div>
+            </div>
+            <div style="background:var(--bg);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--navy);margin-bottom:8px;">0.5</div>
+              <div style="font-size:13px;color:var(--muted);">Fraction &nbsp;/&nbsp; Decimal &nbsp;/&nbsp; Percentage?</div>
+            </div>
+            <div style="background:var(--bg);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--navy);margin-bottom:8px;">50%</div>
+              <div style="font-size:13px;color:var(--muted);">Fraction &nbsp;/&nbsp; Decimal &nbsp;/&nbsp; Percentage?</div>
+            </div>
+            <div style="background:var(--bg);border-radius:10px;padding:16px;text-align:center;">
+              <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--navy);margin-bottom:8px;">¼</div>
+              <div style="font-size:13px;color:var(--muted);">Fraction &nbsp;/&nbsp; Decimal &nbsp;/&nbsp; Percentage?</div>
+            </div>
+          </div>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('b1-ans')" style="margin-top:14px;">
+            <span>🔒 Check my answers</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content answer-content" id="b1-ans">
+            ½ → <strong>Fraction</strong> (has a numerator and denominator)<br>
+            0.5 → <strong>Decimal</strong> (has a decimal point)<br>
+            50% → <strong>Percentage</strong> (has the % sign)<br>
+            ¼ → <strong>Fraction</strong> (has a numerator and denominator)
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">B2 — The Big Three: ½ = 0.5 = 50%</div>
+          <p>These three things all mean exactly the same thing. Copy this into your book three times, saying it out loud each time:</p>
+          <div style="background:var(--bg);border-radius:10px;padding:18px;margin:12px 0;text-align:center;">
+            <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:var(--s1);">½</span>
+            <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--muted);margin:0 10px;">=</span>
+            <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:#C4621A;">0.5</span>
+            <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--muted);margin:0 10px;">=</span>
+            <span style="font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:var(--green);">50%</span>
+          </div>
+          <p style="font-size:14px;line-height:1.7;">Now do the same for ¼ = 0.25 = 25%.</p>
+          <div class="scaffold">
+            <strong>💡 How to remember</strong>
+            Percent means "out of 100". So 50% means 50 out of 100 = half. Half = ½. Half in decimals = 0.5. They all mean the same!
+          </div>
+        </div>
+
+        <div class="diff-q">
+          <div class="diff-q-num">B3 — Circle the Biggest</div>
+          <p>In each pair, circle the bigger value. Use the number line in the Explicit Teaching tab to help you.</p>
+          <ul style="margin:10px 0 0 20px;font-size:15px;line-height:2.5;">
+            <li>½ &nbsp;&nbsp; or &nbsp;&nbsp; ¼</li>
+            <li>75% &nbsp;&nbsp; or &nbsp;&nbsp; 50%</li>
+            <li>0.1 &nbsp;&nbsp; or &nbsp;&nbsp; 0.5</li>
+          </ul>
+          <button class="reveal-btn answer-btn" onclick="toggleReveal('b3-ans')">
+            <span>🔒 Check my answers</span><span class="reveal-arrow">▼</span>
+          </button>
+          <div class="reveal-content answer-content" id="b3-ans">
+            <strong>½</strong> is bigger than ¼ (½ = 50%, ¼ = 25%)<br>
+            <strong>75%</strong> is bigger than 50%<br>
+            <strong>0.5</strong> is bigger than 0.1
+          </div>
+        </div>
+
+      </div>
+    </div><!-- end basic -->
+
+  </div><!-- end card -->
+</section>
+
+
+<!-- ─── EXIT TICKET ───────────────────────────────────────────────────── -->
+<section class="section" id="exit">
+  <div class="exit-ticket">
+    <h3>🎟️ Exit Ticket — Before You Go</h3>
+    <p>Answer both questions below. This goes to your teacher — it tells them what to focus on in the next lesson.</p>
+
+    <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:6px;">
+      ✏️ One thing I already knew today was…
+    </p>
+    <textarea class="exit-input" id="exit-1" placeholder="Write your answer here..."></textarea>
+
+    <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:6px;">
+      ✏️ One thing that surprised me or is still a bit tricky is…
+    </p>
+    <textarea class="exit-input" id="exit-2" placeholder="Write your answer here..."></textarea>
+
+    <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;color:var(--gold);margin-bottom:6px;">
+      🧠 Mathematician's Reflection — As a mathematician today, I noticed that I…
+    </p>
+    <textarea class="exit-input" id="exit-3" placeholder="(struggled with / felt confident about / want to explore further / was surprised when)..." style="min-height:55px;"></textarea>
+
+    <button class="exit-submit" onclick="submitExit()">Submit my exit ticket ✓</button>
+    <div class="exit-confirm" id="exit-confirm">
+      ✅ Thanks! Your teacher has your answers. See you next lesson.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="icon" style="background:#E3F6EC;">🔭</div>
+      Looking Ahead — What's Coming Next
+    </div>
+    <p style="font-size:15px;line-height:1.7;margin-bottom:16px;color:var(--text);">Now that you know how fractions, decimals and percentages connect, in the next lesson you will use that knowledge to actually <strong>find a percentage of a quantity</strong> — the skill that powers discount calculations, GST, and everything in this unit.</p>
+    <div style="background:var(--bg);border-radius:12px;padding:16px 20px;border-left:5px solid var(--teal);">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:var(--teal);margin-bottom:6px;">Lesson 2 Preview</div>
+      <p style="font-size:14px;line-height:1.7;color:var(--text);">You'll learn <strong>three different methods</strong> for finding any percentage of any number — and then you get to choose which method you like best. No single method is "right" — mathematicians pick the most efficient one for the situation.</p>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<script>
+  // ── TAB NAVIGATION ───────────────────────────────────────────────
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    const sec = document.getElementById(id);
+    const tab = document.getElementById('tab-' + id);
+    if (sec) sec.classList.add('active');
+    if (tab) tab.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── CONFIDENCE BUTTONS ───────────────────────────────────────────
+  function setConf(skill, value) {
+    const row = document.getElementById('conf-' + skill);
+    if (!row) return;
+    row.querySelectorAll('.conf-btn').forEach((btn, i) => {
+      btn.classList.toggle('selected', i + 1 === value);
+    });
+  }
+
+  // ── REVEAL TOGGLES ───────────────────────────────────────────────
+  function toggleReveal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('open');
+    const btns = document.querySelectorAll('[onclick*="' + id + '"]');
+    btns.forEach(b => {
+      const arr = b.querySelector('.reveal-arrow');
+      if (arr) arr.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
+    });
+    if (el.classList.contains('open')) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── PRACTICE BRANCHING ───────────────────────────────────────────
+  function openBranch(id) {
+    const supChain = ['branch-sup', 'branch-consol', 'branch-basic'];
+    const extChain = ['branch-ext', 'branch-deep'];
+
+    if (extChain.includes(id)) {
+      supChain.forEach(b => {
+        const el = document.getElementById(b);
+        if (el) el.classList.remove('open');
+      });
+    } else if (supChain.includes(id)) {
+      extChain.forEach(b => {
+        const el = document.getElementById(b);
+        if (el) el.classList.remove('open');
+      });
+    }
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('open');
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+  }
+
+  // ── EXIT TICKET ──────────────────────────────────────────────────
+  function submitExit() {
+    const v1 = document.getElementById('exit-1').value.trim();
+    const v2 = document.getElementById('exit-2').value.trim();
+    const v3 = document.getElementById('exit-3') ? document.getElementById('exit-3').value.trim() : '';
+    if (!v1 && !v2) {
+      alert('Please write something in at least the first two boxes before submitting.');
+      return;
+    }
+    document.getElementById('exit-confirm').classList.add('show');
+    document.querySelector('.exit-submit').disabled = true;
+    document.querySelector('.exit-submit').style.opacity = '0.5';
+  }
+
+  // ── KEYBOARD SHORTCUTS ───────────────────────────────────────────
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.reveal-content.open').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>
